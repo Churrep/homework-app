@@ -9,6 +9,8 @@ import (
 	"homework-app/homework"
 	"homework-app/server"
 
+	"homework-app/user"
+
 	"github.com/gorilla/mux"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -27,8 +29,16 @@ func main() {
 
 	storage := homework.NewPostgresStorage(pool)
 	srv := server.New(storage)
+	userRepo := user.NewPostgresRepository(pool)
+	userService := user.NewService(userRepo)
+	userHandler := user.NewHandler(userService)
 
 	r := mux.NewRouter()
+	r.HandleFunc(
+		"/auth/register",
+		userHandler.Register,
+	).Methods("POST")
+	r.HandleFunc("/auth/login", userHandler.Login).Methods("POST")
 	r.HandleFunc("/health", srv.Health).Methods("GET")
 	r.HandleFunc("/homeworks", srv.ListHomeworks).Methods("GET")
 	r.HandleFunc("/homeworks/{id}", srv.GetHomework).Methods("GET")

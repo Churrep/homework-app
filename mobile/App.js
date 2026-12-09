@@ -20,7 +20,7 @@ import {
 import { SUBJECTS, subjectById } from "./subjects";
 
 // Адрес бэкенда. На телефоне localhost не работает — нужен IP компьютера в той же Wi-Fi сети.
-const API = "https://remained-anthony-isaac-newark.trycloudflare.com";
+const API = "http://192.168.1.17:6457";
 
 const light = {
   bg: "#f4f3ef", surface: "#ffffff", raised: "#ffffff", text: "#1b1a18", muted: "#75716a",
